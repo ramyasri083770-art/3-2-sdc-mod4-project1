@@ -1,0 +1,50 @@
+# Water Quality Monitoring Configuration
+
+data:
+  water_parameters:
+    - ph
+    - temperature
+    - turbidity
+    - dissolved_oxygen
+    - conductivity
+    - total_dissolved_solids
+    
+  weather_parameters:
+    - temperature
+    - humidity
+    - pressure
+    - wind_speed
+    - precipitation
+    - cloud_cover
+
+fuzzy_logic:
+  membership_functions:
+    ph: [acidic, neutral, alkaline]
+    temperature: [cold, normal, hot]
+    turbidity: [clear, moderate, turbid]
+    dissolved_oxygen: [low, medium, high]
+  
+  inference_method: "mamdani"
+  defuzzification: "centroid"
+
+neural_network:
+  lstm:
+    units: [64, 32]
+    dropout: 0.2
+    recurrent_dropout: 0.2
+    learning_rate: 0.001
+    epochs: 100
+    batch_size: 32
+    
+  dense_network:
+    layers: [128, 64, 32]
+    activation: "relu"
+    dropout_rate: 0.3
+
+monitoring:
+  update_frequency: 3600  # seconds
+  alert_thresholds:
+    ph_min: 6.5
+    ph_max: 8.5
+    do_min: 5.0
+    turbidity_max: 5.0

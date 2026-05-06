@@ -1,0 +1,43 @@
+# Virtual Environment
+venv/
+.env
+.venv
+env/
+
+# Python Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and Models (Large Binary/Generated files)
+data/processed/
+data/raw/
+models/*.keras
+models/*.pkl
+models/*.h5
+
+# Logs and Output Files
+*.log
+*.txt
+!Readme.md
+diag_out.txt
+diag_out2.txt
+final_pytest.txt
+out.txt
+pytest_out.txt
+test_out.txt
+train_final.txt
+train_full_output.txt
+train_output.txt
+train_test_out.txt
+train_test_out2.txt
+
+# IDEs and Tools
+.vscode/
+.idea/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# System Files
+.DS_Store
+Thumbs.db
